@@ -7,6 +7,6 @@
 
 import Foundation
 
-internal func fatalUnknownError() {
+internal func assertUnknownError() {
     assertionFailure("unknown")
 }
