@@ -17,6 +17,10 @@ let package = Package(
             name: "FlexibleBoxCore",
             targets: ["FlexibleBoxCore"]
         ),
+        .library(
+            name: "FlexibleBoxView",
+            targets: ["FlexibleBoxView"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/react/yoga", .upToNextMajor(from: "3.2.1")),
@@ -35,6 +39,13 @@ let package = Package(
                 .product(name: "yoga", package: "RM_Yoga"),
             ],
             path: "Sources/Core"
+        ),
+         .target(
+            name: "FlexibleBoxView",
+            dependencies: [
+                .target(name: "FlexibleBoxCore")
+            ],
+            path: "Sources/View"
         ),
     ],
     swiftLanguageModes: [.v5]
